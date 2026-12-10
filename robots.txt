@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://harchi18.github.io/radiotaxilangreo/sitemap.xml
