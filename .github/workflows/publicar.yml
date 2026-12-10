@@ -32,8 +32,8 @@ jobs:
           curl -fsSL $B/barlow-condensed@5.3.1/files/barlow-condensed-latin-600-normal.woff2 -o _site/barlowc-600.woff2
           curl -fsSL $B/barlow-condensed@5.3.1/files/barlow-condensed-latin-800-normal.woff2 -o _site/barlowc-800.woff2
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: despliegue
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
