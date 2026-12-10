@@ -15,7 +15,7 @@ a:hover{color:var(--marino)}
 .saltar{position:absolute;left:-9999px;top:8px;z-index:300;background:var(--marino);color:#fff;padding:10px 16px}
 .saltar:focus{left:8px}
 h1,h2,h3{color:var(--marino);font-weight:600;line-height:1.15;letter-spacing:-.01em}
-h1{font-size:clamp(2.3rem,5.2vw,3.6rem);letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,4.4vw,3.2rem);letter-spacing:-.025em}
 h2{font-size:clamp(1.75rem,3.4vw,2.4rem)}
 h3{font-size:1.2rem}
 .i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -131,18 +131,39 @@ footer a:hover{color:var(--amarillo);text-decoration:underline}
 .doc th,.doc td{border:1px solid var(--linea);padding:10px 12px;text-align:left;vertical-align:top}
 .doc th{background:var(--fondo);width:32%;font-weight:600}
 .pendiente{background:#fef9c3;border-bottom:2px dashed #ca8a04;padding:0 4px;font-weight:600}
+.plano{background:#fff;border:1px solid var(--linea);border-radius:18px;box-shadow:0 30px 60px -36px rgba(15,44,76,.35);padding:16px 16px 12px}
+.plano-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.88rem;color:var(--gris);padding:2px 6px 10px;border-bottom:1px solid #eef2f6}
+.vivo{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--marino)}.vivo i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+.plano svg{display:block;width:100%;height:auto}.rio{fill:none;stroke:#e6f0fa;stroke-width:30;stroke-linecap:round}.calle{fill:none;stroke:#eef2f6;stroke-width:3}
+.lin{fill:none;stroke:var(--azul);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.lin2{fill:none;stroke:#c9a800;stroke-width:3;stroke-dasharray:6 8;stroke-linecap:round}
+.est circle{fill:#fff;stroke:var(--marino);stroke-width:3.5}.est text{font:600 15px var(--f);fill:var(--marino)}.est .p{fill:var(--azul);stroke:#fff;stroke-width:4}.est .aero{fill:var(--amarillo)}
+.taxi{fill:var(--amarillo);stroke:var(--marino);stroke-width:2.5}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.82rem;color:var(--gris);padding:10px 6px 2px;border-top:1px solid #eef2f6}.leyenda span{display:flex;align-items:center;gap:6px}.leyenda i{width:16px;height:4px;border-radius:2px;background:var(--azul)}.leyenda i.d{background:repeating-linear-gradient(90deg,#c9a800 0 5px,transparent 5px 9px)}.leyenda i.pp{width:10px;height:10px;border-radius:50%}
+.confianza{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;padding-top:22px;border-top:1px solid var(--linea);list-style:none;font-size:.93rem;color:#4b5d70}
+.confianza li{display:flex;align-items:center;gap:8px}.confianza .i{width:18px;height:18px;stroke:var(--azul);stroke-width:2.6}
+.nosotros{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 56px;align-items:start}.nosotros .titulo{margin:0}
+.nos-txt p{color:var(--gris)}.nos-txt p+p{margin-top:12px}
+.cifras{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;border-top:1px solid var(--linea)}
+.cifras div{padding:24px 24px 0;border-left:1px solid var(--linea)}.cifras div:first-child{border-left:0;padding-left:0}
+.cifras dt{color:var(--gris);font-size:.92rem}.cifras dd{font:600 2.6rem/1.1 var(--fc);color:var(--azul-osc)}
 .aparece{opacity:0;transform:translateY(10px)}
 .aparece.visto{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
 @media (max-width:980px){
  .menu{display:none}
- .hero .wrap,.cobertura{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap,.cobertura,.nosotros{grid-template-columns:minmax(0,1fr)}
+ .plano{max-width:620px}
  .hero-foto{max-width:640px}
  .pie{grid-template-columns:1fr 1fr}
  .pie>div:first-child{grid-column:1/-1}
 }
 @media (max-width:700px){
  body{font-size:1rem}
- .franja-d,.btn-cab{display:none}
+ .franja-d{display:none}
+ .btn-cab{width:46px;padding:0;font-size:0;gap:0}
+ .cifras{grid-template-columns:1fr}
+ .cifras div{border-left:0;border-top:1px solid var(--linea);padding:16px 0}
+ .cifras div:first-child{border-top:0}
+ h1{font-size:2.1rem}
  .cab .wrap{height:66px}
  .acciones .btn{flex:1 1 100%}
  .hero-foto:before{left:-8px;bottom:-8px}

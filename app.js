@@ -21,7 +21,7 @@
     });
   })(ds[k]);
   // Aparición discreta de secciones
-  var els = document.querySelectorAll('.sec .titulo, .servicios li, .pasos li, .datos div');
+  var els = document.querySelectorAll('.sec .titulo, .servicios li, .pasos li, .cifras div');
   if ('IntersectionObserver' in window && !reducir) {
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('visto'); io.unobserve(x.target); } });
