@@ -25,7 +25,8 @@ jobs:
       - name: Preparar la web y descargar las fuentes
         run: |
           mkdir _site
-          cp *.html *.css *.js *.txt *.xml _site/
+          OUT=_site/ node build.js
+          cp *.png _site/
           B=https://cdn.jsdelivr.net/npm/@fontsource
           curl -fsSL $B/barlow@5.3.1/files/barlow-latin-400-normal.woff2 -o _site/barlow-400.woff2
           curl -fsSL $B/barlow@5.3.1/files/barlow-latin-600-normal.woff2 -o _site/barlow-600.woff2
