@@ -1,0 +1,39 @@
+name: Publicar web
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar la web y descargar las fuentes
+        run: |
+          mkdir _site
+          cp *.html *.css *.js *.txt *.xml _site/
+          B=https://cdn.jsdelivr.net/npm/@fontsource
+          curl -fsSL $B/barlow@5.3.1/files/barlow-latin-400-normal.woff2 -o _site/barlow-400.woff2
+          curl -fsSL $B/barlow@5.3.1/files/barlow-latin-600-normal.woff2 -o _site/barlow-600.woff2
+          curl -fsSL $B/barlow-condensed@5.3.1/files/barlow-condensed-latin-600-normal.woff2 -o _site/barlowc-600.woff2
+          curl -fsSL $B/barlow-condensed@5.3.1/files/barlow-condensed-latin-800-normal.woff2 -o _site/barlowc-800.woff2
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: despliegue
+        uses: actions/deploy-pages@v4
